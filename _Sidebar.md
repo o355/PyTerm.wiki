@@ -1,2 +1,2 @@
-* [Welcome](https://github.com/o355/pyterm/wiki/welcome)
+* [Home](https://github.com/o355/pyterm/wiki/)
 * [Commands](https://github.com/o355/pyterm/wiki/commands)
