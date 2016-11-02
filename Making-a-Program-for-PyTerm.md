@@ -104,7 +104,7 @@ Naming variables is the same thing as functions, a little different.
 
 You need to use the naming scheme as mentioned in the Functions section. Basically, it's:
 
-programname_variablename
+`programname_variablename`
 
 Self-explanatory. Your variables really should be defined at the beginning of your program.
 
