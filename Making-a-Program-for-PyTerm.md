@@ -108,4 +108,6 @@ You need to use the naming scheme as mentioned in the Functions section. Basical
 
 Self-explanatory. Your variables really should be defined at the beginning of your program.
 
+This also goes for "generic" variables in Python (x, i, etc). You must add your program name before the variable.
+
  
