@@ -27,6 +27,8 @@ Before your program ends.
 
 ## Input prompts
 
+**Please note! From PyTerm 2.0 Beta 3 and on, your input text (e.g. input("this stuff here")) does not need to comply with what's below. You can have whatever you want as an input. If you are making a program for PyTerm 2.0 Betas 1-2, you will need to comply with the unification. Read more at the end of this section.**
+
 If you need to have an input prompt in your program, your input must comply with PyTerm Input Unification.
 
 Let's say my program name is "example", and I have an input in my program, and this is what my code looks like:
