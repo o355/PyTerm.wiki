@@ -1,1 +1,3 @@
-PyTerm has a multitude of commands available. Please see the sub-pages for instructions on using the commands.
+**This command list is targeted for the future 2.0 release, and not for 1.14/1.15 releases. Please take note!**
+
+PyTerm has a various amounts of commands that can be used. 
