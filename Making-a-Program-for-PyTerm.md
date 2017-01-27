@@ -1,115 +1,66 @@
 I'm opening up the opportunity to make programs for PyTerm. However, they will need to be in the "PyTerm standardized form" as a program. Here's the basics to making a program.
 
-## The first few lines
+**Quick note: This document is based off of PyTerm 2's API scheme. For PyTerm 1 applications, please follow the other page elsewhere.**
 
-As PyTerm operates in a gigantic while not if, elif, else loop, you'll need to prefix your program like this:
+**This page is incomplete. There's A LOT to type here.**
 
-`elif cmd == "yourprogramname":`
+# API Requirements
 
-Where yourprogramname is your program name.
+PyTerm has a few main requirements for making your own program.
 
-Next, you'll need a few required lines to your program, for unification. You'll need these 3 lines at the start of any program.
+## Mandatory variables
 
-`print("Launching program - YourProgramName - vXXX")`
-`print("")`
-`cmd = ""`
+When making your own program, you'll need a few mandatory variables.
 
-In the first section, all you're doing is announcing your program, and version, printing some white space, and resetting the cmd variable.
+### The Slug Name
+The first is your program name, in a shortened, "slug" like format.
 
+If my program was called "Super Amazing Game 2", I'd make the slug-like name `superamazinggame2`. Long names like such aren't ideal, but are acceptable, at the least. This slug-like name: `sag2` would be much more acceptable, as it's shorter.
 
-## Basic programs
+### The Version Variable
+Second, is your program's version number, as a global variable. All version variables end up always looking like such:
+`slugname_ver = "versionnumber"`
 
-Basic programs can be made in the normal way, except 1 line needs to be added to the end of the program. Add this:
+Confused? It's okay. Let's say I have a program called "Weather Machine", with the slug `weathermachine`, and it's on version 2.1. My global version variable for such would be:
+`weathermachine_ver = "2.1"`
 
-`continue`
+If my version number was instead something like `20170101`, the global variable would be:
+`weathermachine_ver = "20170101"`
 
-Before your program ends.
+It's important to know that when your program is launched, the mandatory header will pose the version number defined in your global variable as:
+`Launching program: Your Program Name (version versionnumberhere)`
 
-## Input prompts
-
-**Please note! From PyTerm 2.0 Beta 3 and on, your input text (e.g. input("this stuff here")) does not need to comply with what's below. You can have whatever you want as an input. If you are making a program for PyTerm 2.0 Betas 1-2, you will need to comply with the unification. Read more at the end of this section.**
-
-If you need to have an input prompt in your program, your input must comply with PyTerm Input Unification.
-
-Let's say my program name is "example", and I have an input in my program, and this is what my code looks like:
-
-`example_input = input("This is an input!")`
-
-Our input would change slightly. Here's the syntax for our input line, so far.
-
-`example_input-userinput`...
-
-The example_input pretty much equals what variable the user's input would be stored in. 
-
-If my user was to input something into the variable super_input, the start of my syntax would be:
-
-`super_input-userinput`...
-
-userinput is static, and doesn't change. All that indicates is that it's a user input.
+In Weather Machine's case, with the 20170101 version, it'll look like this:
+`Launching program: Weather Machine (version 20170101`
 
 
-Next, let's keep going. Let's add an @ sign after "example_input-userinput". Our syntax now looks like:
 
-`example_input-userinput@`...
+## The header and the footer
 
-The next part will depend on what your program name is called. Let's say our program is called "inputtest". Here's what our syntax would now look like:
+Based off of the names of HTML's header and footer, these lines of c
 
-`example_input-userinput@inputtest-prgm-"`...
+## External program calls
 
-In the example, inputtest is our program name, and "-prgm" is static, and doesn't change. 
+Any program that has more than 10 lines of code (excluding headers/footers) must be in an external program. A program like this one:
 
-Lastly, we need to add the prompt version. This is made really easy, and can be added with a variable. Our syntax should now look like:
+```
+HEADER > print("Launching program: Shutdown PyTerm (version " + shutdown_ver + ")")
+HEADER > print("")
+         print("Shutting down...")
+         cmd = ""
+         sys.exit()
+```
+Is OK to not have it called externally, as it's only a few lines of code. However, larger programs MUST be called externally.
 
-`example_input-userinput@inputtest-prgm-" + promptver2`
+When it comes to your file structure, your program will have a place in the "assets" folder. If my program name was "testtest", my own folder for that program would be `assets//testtest`.
 
-Now, let's add on the input() and variable name, and we get this as our input:
+When calling programs externally, your program should end up looking a lot like this:
+```
+HEADER >       print("Launching program: Setup PyTerm (version " + setup_ver + ")")
+HEADER >       print("")
+EXTERNAL CALL> exec(open("assets//essential//setup.py").read())
+FOOTER >       continue
+```
 
-`example_input = input("example_input-userinput@inputtest-prgm-" + promptver2)`
-
-We can also automatically lowercase or uppercase the variable being entered, for case insensitivity.
-
-Adding `.lower()` to the end of our input syntax will automatically lowercase our input. Adding `.upper()` will automatically uppercase our input, making it all caps.
-
-Here's what the input line would look like with lower/upper added to the line.
-
-`example_input = input("example_input-userinput@inputtest-prgm-" + promptver2).lower()`
-`example_input = input("example_input-userinput@inputtest-prgm-" + promptver2).upper()`
-
-As an example, let's say our user entered "tEsT" as an input. Here's what lower() and upper() would do.
-
-lower() = test
-upper() = TEST
-
-As a quick note, your variables for inputs need to prefix with your program name, to avoid incompatibility. If I had an input called "yay" in my program, and my program name was called "myawesomegame", the input variable would instead be called "myawesomegame_yay".
-
-## Functions
-
-You are free to define functions in your program, you just need to prefix your function with your program name.
-
-Let's say I have a program called "functest", and a function called "afunc", containing this:
-
-`def afunc:`
-
-`    print("Test")`
-
-Your function would now be called functest_afunc. functest represents the program name, while afunc represents what your original variable name is. Now, our code would look like this:
-
-`def functest_afunc:`
-
-`    print("Test")`
-
-Your functions should be defined at the beginning of your program.
-
-## Variables
-
-Naming variables is the same thing as functions, a little different.
-
-You need to use the naming scheme as mentioned in the Functions section. Basically, it's:
-
-`programname_variablename`
-
-Self-explanatory. Your variables really should be defined at the beginning of your program.
-
-This also goes for "generic" variables in Python (x, i, etc). You must add your program name before the variable.
 
  
