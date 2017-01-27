@@ -6,7 +6,7 @@ LTS builds receive support for 6 months after they release, and support may be e
 
 Here's the current, and (semi-future) timeline for LTS builds.
 
-* **1.15.x** - Supported until April 9, 2017
+* **1.15.x** - Supported until January 1, 2018 (extended support since I haven't fully bug-tested 1.15)
 * **2.1.x** - Likely to be supported until Late 2017
 
 Non-LTS builds don't get support at all from the initial release, as those are the ones that get progressed with PyTerm.
